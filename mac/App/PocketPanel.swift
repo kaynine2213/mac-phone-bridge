@@ -399,15 +399,8 @@ struct PocketPanelHost: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        VStack(spacing: 0) {
-            UpdateBanner(state: model.updater.state) { model.updater.install($0) }
-                .padding([.horizontal, .top], 14)
-                .frame(width: PocketPanel<EmptyView>.width)
-                .fixedSize(horizontal: false, vertical: true)
-            PocketPanel(state: state, actions: actions) { MenuContent(model: model) }
-        }
-        .tint(PocketStyle.blue)
-        .onAppear { model.updater.opened() }
+        PocketPanel(state: state, actions: actions) { MenuContent(model: model) }
+            .tint(PocketStyle.blue)
     }
 
     private var live: [PanelAlert] {

@@ -40,8 +40,6 @@ final class AppModel {
     static let pairingLifetime: TimeInterval = 300
 
     let server: MacServer
-    /// Pocket's own updates, from its repository.
-    let updater = PocketUpdater()
     let phoneStatus = PhoneStatusModel()
     let ring = RingModel()
     let notifications: NotificationsModel

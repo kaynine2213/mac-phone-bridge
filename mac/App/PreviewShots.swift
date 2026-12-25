@@ -28,8 +28,6 @@ enum PreviewShots {
         ] {
             draw(PocketPanel(state: state, actions: PanelActions()) { Text(verbatim: "") }, dark: dark, to: folder + "/\(name).png")
         }
-        let info = UpdateInfo(build: 1, version: "0.2.20", url: URL(fileURLWithPath: "/"), sha256: "", size: 1, notes: ["Volume slider for your Mac", "Inbox tab"])
-        draw(UpdateBanner(state: .ready(info)) { _ in }.padding(14).frame(width: 372), dark: false, to: folder + "/panel-update.png")
         exit(0)
     }
 

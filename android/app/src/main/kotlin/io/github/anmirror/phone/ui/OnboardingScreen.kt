@@ -20,7 +20,7 @@ import io.github.anmirror.phone.R
 
 /** What the app does, that nothing leaves the two devices, and the way into pairing. */
 @Composable
-fun OnboardingScreen(onPair: () -> Unit, updateCard: @Composable () -> Unit = {}) {
+fun OnboardingScreen(onPair: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -34,7 +34,6 @@ fun OnboardingScreen(onPair: () -> Unit, updateCard: @Composable () -> Unit = {}
         Text(stringResource(R.string.onboarding_body), style = MaterialTheme.typography.bodyLarge)
         Text(stringResource(R.string.onboarding_privacy), style = MaterialTheme.typography.bodyLarge)
         Spacer(Modifier.weight(1f))
-        updateCard()
         Button(onClick = onPair, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.onboarding_pair)) }
     }
 }

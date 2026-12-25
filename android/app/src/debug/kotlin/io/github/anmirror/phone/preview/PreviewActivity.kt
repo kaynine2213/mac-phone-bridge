@@ -20,9 +20,6 @@ import io.github.anmirror.phone.MediaAccess
 import io.github.anmirror.phone.controls.ControlsScreen
 import io.github.anmirror.phone.controls.MacControls
 import io.github.anmirror.phone.ui.HomeScreen
-import io.github.anmirror.phone.update.UpdateCardContent
-import io.github.anmirror.phone.update.UpdateInfo
-import io.github.anmirror.phone.update.UpdateState
 
 /** The home screen and the Mac controls with made-up state; `--ez offline true` for no connection. */
 class PreviewActivity : ComponentActivity() {
@@ -56,13 +53,6 @@ class PreviewActivity : ComponentActivity() {
                                 buttons = buttons, onPress = {}, onButtons = { buttons = it }, newId = { "x" + buttons.size },
                             )
                         },
-                        updateCard = {
-                            if (intent.getBooleanExtra("update", false)) {
-                                val info = UpdateInfo(1, "0.2.20", "", "", 1, listOf("Volume slider for your Mac", "Buttons change with the app you're in"))
-                                UpdateCardContent(info, UpdateState.Ready(info), onInstall = {})
-                            }
-                        },
-                        updateRow = {},
                         contactsOn = true, contactsGranted = true, onContactsToggle = {}, onContactsPermissionResult = {},
                         callsOn = true, callsGranted = true, onCallsToggle = {}, onCallsPermissionResult = {},
                         clipboardOn = true, onClipboardToggle = {},

@@ -8,8 +8,8 @@ Changes from upstream so far (branch `pocket`):
 
 - Android: new name, icon, colours and application ID (`io.github.kaynine.pocket`), so it installs beside Mac Phone Bridge.
 - Android: the Mac controls screen (`controls/`), its Home button and its Quick Settings tile.
-- CI: `.github/workflows/pocket.yml` builds and signs the APK. It needs the `POCKET_KEYSTORE` secret.
-- Android: tabs, a new home screen and grouped settings; `scripts/pocket-shots.sh` photographs them in CI.
-- Mac: the name, icon, a menu bar panel (`mac/App/PocketPanel.swift`) and a sidebar window. It keeps upstream's
-  bundle ID, so it takes over Mac Phone Bridge's pairing and settings; don't run both.
-- CI: `.github/workflows/pocket-mac.yml` builds the Mac app, ad-hoc signed.
+- Android: tabs, a new home screen and grouped settings; `scripts/pocket-shots.sh` photographs them.
+- Mac: the name, icon, a menu bar panel (`mac/App/PocketPanel.swift`), a sidebar window and its own bundle ID.
+- Mac: secrets in `DeviceVault` (sealed files) in place of the login keychain.
+- `scripts/pocket.sh` builds and installs both apps from this Mac. `CLAUDE.md` is the handover and the plan.
+- `.github/workflows/pocket*.yml` can build both apps on GitHub instead; they run on a push to `pocket`.

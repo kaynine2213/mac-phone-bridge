@@ -38,7 +38,7 @@ android {
         applicationId = "io.github.kaynine.pocket"
         minSdk = libs.versions.androidMinSdk.get().toInt()
         targetSdk = libs.versions.androidTargetSdk.get().toInt()
-        // CI passes its run number, so every build can update the last one.
+        // scripts/pocket.sh passes a number that only grows, so every build can update the last one.
         versionCode = 10_000 + (providers.gradleProperty("pocketBuild").orNull?.toInt() ?: 0)
         versionName = "0.2.${providers.gradleProperty("pocketBuild").orNull ?: "0"}"
         // 5.0.1-am2: the helper's own versionName, from the same catalog entry.

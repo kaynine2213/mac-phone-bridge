@@ -109,8 +109,6 @@ fun HomeScreen(
     onOpenTrackpad: () -> Unit,
     onSendClipboard: () -> Unit,
     controls: @Composable () -> Unit,
-    updateCard: @Composable () -> Unit,
-    updateRow: @Composable () -> Unit,
     contactsOn: Boolean,
     contactsGranted: Boolean,
     onContactsToggle: (Boolean) -> Unit,
@@ -147,7 +145,6 @@ fun HomeScreen(
         Box(modifier = Modifier.weight(1f).consumeWindowInsets(WindowInsets.navigationBars)) {
             when (tab) {
                 HomeTabs.HOME -> TabColumn {
-                    updateCard()
                     if (ringing) {
                         val label = stringResource(R.string.home_stop_ringing_label)
                         Button(
@@ -281,7 +278,6 @@ fun HomeScreen(
                         }
                         SettingRow(PocketIcons.FIND, PocketColors.Rose, last = true) { FindMyPhoneRow() }
                     }
-                    SettingGroup("Pocket") { SettingRow(PocketIcons.HOME, PocketColors.Blue, last = true) { updateRow() } }
                     OutlinedButton(onClick = { confirmForget = true }, modifier = Modifier.fillMaxWidth().height(52.dp)) {
                         Text(stringResource(R.string.home_forget))
                     }
