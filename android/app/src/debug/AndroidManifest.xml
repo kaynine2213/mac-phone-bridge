@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Sample screens for CI's screenshots; debug builds only, no real data. -->
+        <activity
+            android:name=".preview.PreviewActivity"
+            android:exported="true" />
+    </application>
+</manifest>

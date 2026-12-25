@@ -11,7 +11,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -45,6 +44,18 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
+import androidx.activity.compose.BackHandler
 import io.github.anmirror.connection.PairedMac
 import io.github.anmirror.connection.PhoneConnectionState
 import io.github.anmirror.phone.MIRROR_MIN_SDK
@@ -59,6 +70,8 @@ import io.github.anmirror.phone.messageRes
 import io.github.anmirror.phone.proximityRowLine
 import io.github.anmirror.feature.proximity.AdvertiserState
 import io.github.anmirror.protocol.v1.DndAvailability
+
+private val RowTitle = androidx.compose.ui.text.TextStyle(fontSize = 16.sp, lineHeight = 21.sp, fontWeight = FontWeight.Medium)
 
 /** The paired Mac, the connection state from ConnectionManager, and Forget this Mac. */
 @Composable
@@ -94,7 +107,8 @@ fun HomeScreen(
     trackpadOpen: Boolean,
     trackpadLine: Int?,
     onOpenTrackpad: () -> Unit,
-    onOpenControls: () -> Unit,
+    onSendClipboard: () -> Unit,
+    controls: @Composable () -> Unit,
     contactsOn: Boolean,
     contactsGranted: Boolean,
     onContactsToggle: (Boolean) -> Unit,
@@ -124,73 +138,153 @@ fun HomeScreen(
 ) {
     var confirmForget by rememberSaveable { mutableStateOf(false) }
     var confirmPairAgain by rememberSaveable { mutableStateOf(false) }
-    // Scrolls when the rows do not fit; when they do, Forget still sits at the bottom (the scroll
-    // keeps the screen's height as the minimum, so the weighted spacer fills the rest).
-    Column(
-        modifier = Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        if (ringing) {
-            val label = stringResource(R.string.home_stop_ringing_label)
-            Button(
-                onClick = onStopRing,
-                modifier = Modifier.fillMaxWidth().semantics { contentDescription = label },
-            ) { Text(stringResource(R.string.home_stop_ringing)) }
-        }
-        Text(
-            stringResource(R.string.home_title),
-            style = MaterialTheme.typography.labelLarge,
-        )
-        Text(
-            mac.name,
-            style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.semantics { heading() },
-        )
-        val text = if (state.copyNamesMac()) stringResource(state.messageRes(), mac.name) else stringResource(state.messageRes())
-        Text(
-            text,
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        )
-        if (state is PhoneConnectionState.NotRecognized) {
-            // The Mac forgot this phone: the way back is a new pairing.
-            Button(onClick = { confirmPairAgain = true }, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.home_pair_again))
+    var tab by rememberSaveable { mutableStateOf(HomeTabs.HOME) }
+    BackHandler(enabled = tab != HomeTabs.HOME) { tab = HomeTabs.HOME }
+    Column(modifier = Modifier.fillMaxSize()) {
+        // The tab bar pads for the navigation bar itself, so the content above must not do it again.
+        Box(modifier = Modifier.weight(1f).consumeWindowInsets(WindowInsets.navigationBars)) {
+            when (tab) {
+                HomeTabs.HOME -> TabColumn {
+                    if (ringing) {
+                        val label = stringResource(R.string.home_stop_ringing_label)
+                        Button(
+                            onClick = onStopRing,
+                            modifier = Modifier.fillMaxWidth().height(56.dp).semantics { contentDescription = label },
+                        ) { Text(stringResource(R.string.home_stop_ringing)) }
+                    }
+                    val connected = state is PhoneConnectionState.Connected
+                    val notRecognized = state is PhoneConnectionState.NotRecognized
+                    MacHero(
+                        name = mac.name,
+                        status = if (state.copyNamesMac()) stringResource(state.messageRes(), mac.name) else stringResource(state.messageRes()),
+                        connected = connected,
+                        // The Mac forgot this phone: the way back is a new pairing.
+                        action = when {
+                            connected -> null
+                            notRecognized -> stringResource(R.string.home_pair_again)
+                            else -> stringResource(R.string.home_retry)
+                        },
+                        onAction = { if (notRecognized) confirmPairAgain = true else onRetry() },
+                    )
+                    if (keepPrompt) {
+                        Box(
+                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
+                                .background(MaterialTheme.colorScheme.surface).padding(16.dp),
+                        ) { KeepConnectedRow(onFix = onKeepFix) }
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            ActionTile(
+                                "Mac controls", "Sound and shortcuts", PocketIcons.SLIDERS, PocketColors.Indigo, enabled = true,
+                                onClick = { tab = HomeTabs.CONTROLS }, modifier = Modifier.weight(1f),
+                            )
+                            ActionTile(
+                                "Trackpad", "Pointer and keyboard", PocketIcons.TRACKPAD, PocketColors.Coral,
+                                enabled = trackpadShown && trackpadOpen, onClick = onOpenTrackpad, modifier = Modifier.weight(1f),
+                            )
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            ActionTile(
+                                "Send clipboard", "Paste it on your Mac", PocketIcons.CLIPBOARD, PocketColors.Teal,
+                                enabled = connected && clipboardOn, onClick = onSendClipboard, modifier = Modifier.weight(1f),
+                            )
+                            ActionTile(
+                                "Phone screen", if (mirrorOn && mirrorLine == null) "Ready to show" else "Set up mirroring",
+                                PocketIcons.PHONE_SCREEN, PocketColors.Plum, enabled = true,
+                                onClick = onSetUpFullMode, modifier = Modifier.weight(1f),
+                            )
+                        }
+                        if (trackpadLine != null) {
+                            Text(
+                                stringResource(trackpadLine),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 6.dp),
+                            )
+                        }
+                    }
+                    SettingGroup("Sharing with your Mac") {
+                        // Turning one on without its permission goes to Settings, where its row asks.
+                        fun flip(granted: Boolean, set: (Boolean) -> Unit): (Boolean) -> Unit = { on ->
+                            if (on && !granted) tab = HomeTabs.SETTINGS else set(on)
+                        }
+                        Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 10.dp)) {
+                            RoundToggle(
+                                "Alerts", PocketIcons.BELL, PocketColors.Blue, notifyOn && notifyAccess,
+                                flip(notifyAccess, onNotifyToggle), Modifier.weight(1f),
+                            )
+                            RoundToggle(
+                                "Calls", PocketIcons.CALL, PocketColors.Green, callsOn && callsGranted,
+                                flip(callsGranted, onCallsToggle), Modifier.weight(1f),
+                            )
+                            RoundToggle(
+                                "Photos", PocketIcons.PHOTO, PocketColors.Rose, photosOn && photosAccess != MediaAccess.NONE,
+                                flip(photosAccess != MediaAccess.NONE, onPhotosToggle), Modifier.weight(1f),
+                            )
+                            RoundToggle(
+                                "Clipboard", PocketIcons.CLIPBOARD, PocketColors.Teal, clipboardOn,
+                                onClipboardToggle, Modifier.weight(1f),
+                            )
+                        }
+                    }
+                }
+                HomeTabs.CONTROLS -> controls()
+                HomeTabs.SETTINGS -> TabColumn {
+                    Text(
+                        "Settings", fontSize = 28.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp,
+                        modifier = Modifier.padding(start = 4.dp).semantics { heading() },
+                    )
+                    SettingGroup("On your Mac") {
+                        SettingRow(PocketIcons.BELL, PocketColors.Blue) { NotifyRow(on = notifyOn, access = notifyAccess, onToggle = onNotifyToggle) }
+                        SettingRow(PocketIcons.CALL, PocketColors.Green) {
+                            CallsRow(on = callsOn, granted = callsGranted, onToggle = onCallsToggle, onPermissionResult = onCallsPermissionResult)
+                        }
+                        SettingRow(PocketIcons.PERSON, PocketColors.Indigo) {
+                            ContactsRow(on = contactsOn, granted = contactsGranted, onToggle = onContactsToggle, onPermissionResult = onContactsPermissionResult)
+                        }
+                        SettingRow(PocketIcons.PHOTO, PocketColors.Rose) {
+                            PhotosRow(on = photosOn, access = photosAccess, onToggle = onPhotosToggle, onPermissionResult = onMediaPermissionResult)
+                        }
+                        SettingRow(PocketIcons.SCREENSHOT, PocketColors.Amber) {
+                            ScreenshotsRow(
+                                on = screenshotsOn, access = mediaAccess, onToggle = onScreenshotsToggle,
+                                onPermissionResult = onMediaPermissionResult,
+                            )
+                        }
+                        SettingRow(PocketIcons.FOLDER, PocketColors.Slate) {
+                            BrowseRow(
+                                on = browseOn, allFilesOffered = allFilesOffered, allFilesAccess = allFilesAccess, folders = pickedFolders,
+                                onToggle = onBrowseToggle, onFolderPicked = onFolderPicked, onRemove = onRemoveFolder,
+                            )
+                        }
+                        SettingRow(PocketIcons.PHONE_SCREEN, PocketColors.Plum, last = true) {
+                            MirrorRow(
+                                on = mirrorOn, line = mirrorLine, shownOn = mirrorShownOn, onToggle = onMirrorToggle,
+                                onSetUp = onSetUpFullMode, onReEnable = onReEnableFullMode,
+                            )
+                        }
+                    }
+                    SettingGroup("Working together") {
+                        SettingRow(PocketIcons.CLIPBOARD, PocketColors.Teal) { ClipboardRow(on = clipboardOn, onToggle = onClipboardToggle) }
+                        SettingRow(PocketIcons.MUSIC, PocketColors.Coral) { MediaRow(on = mediaControlOn, access = notifyAccess, onToggle = onMediaControlToggle) }
+                        SettingRow(PocketIcons.MOON, PocketColors.Indigo) {
+                            DndRow(on = dndSyncOn, access = dndAccess, mac = macDnd, onToggle = onDndSyncToggle)
+                        }
+                        SettingRow(PocketIcons.LOCK, PocketColors.Slate) {
+                            ProximityRow(
+                                on = proximityOn, granted = proximityGranted, adapter = proximityAdapter,
+                                onToggle = onProximityToggle, onPermissionResult = onProximityPermissionResult,
+                            )
+                        }
+                        SettingRow(PocketIcons.FIND, PocketColors.Rose, last = true) { FindMyPhoneRow() }
+                    }
+                    OutlinedButton(onClick = { confirmForget = true }, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+                        Text(stringResource(R.string.home_forget))
+                    }
+                }
             }
-        } else if (state !is PhoneConnectionState.Connected) {
-            Button(onClick = onRetry, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.home_retry)) }
         }
-        Button(onClick = onOpenControls, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.controls_title)) }
-        if (keepPrompt) KeepConnectedRow(onFix = onKeepFix)
-        NotifyRow(on = notifyOn, access = notifyAccess, onToggle = onNotifyToggle)
-        MediaRow(on = mediaControlOn, access = notifyAccess, onToggle = onMediaControlToggle)
-        DndRow(on = dndSyncOn, access = dndAccess, mac = macDnd, onToggle = onDndSyncToggle)
-        ProximityRow(
-            on = proximityOn, granted = proximityGranted, adapter = proximityAdapter,
-            onToggle = onProximityToggle, onPermissionResult = onProximityPermissionResult,
-        )
-        MirrorRow(
-            on = mirrorOn, line = mirrorLine, shownOn = mirrorShownOn, onToggle = onMirrorToggle,
-            onSetUp = onSetUpFullMode, onReEnable = onReEnableFullMode,
-        )
-        if (trackpadShown) TrackpadRow(open = trackpadOpen, line = trackpadLine, onOpen = onOpenTrackpad)
-        ContactsRow(on = contactsOn, granted = contactsGranted, onToggle = onContactsToggle, onPermissionResult = onContactsPermissionResult)
-        CallsRow(on = callsOn, granted = callsGranted, onToggle = onCallsToggle, onPermissionResult = onCallsPermissionResult)
-        ClipboardRow(on = clipboardOn, onToggle = onClipboardToggle)
-        ScreenshotsRow(
-            on = screenshotsOn, access = mediaAccess, onToggle = onScreenshotsToggle,
-            onPermissionResult = onMediaPermissionResult,
-        )
-        PhotosRow(on = photosOn, access = photosAccess, onToggle = onPhotosToggle, onPermissionResult = onMediaPermissionResult)
-        BrowseRow(
-            on = browseOn, allFilesOffered = allFilesOffered, allFilesAccess = allFilesAccess, folders = pickedFolders,
-            onToggle = onBrowseToggle, onFolderPicked = onFolderPicked, onRemove = onRemoveFolder,
-        )
-        FindMyPhoneRow()
-        Spacer(Modifier.weight(1f))
-        OutlinedButton(onClick = { confirmForget = true }, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.home_forget))
-        }
+        BottomTabs(selected = tab, onSelect = { tab = it })
     }
     if (confirmPairAgain) {
         AlertDialog(
@@ -226,6 +320,17 @@ fun HomeScreen(
     }
 }
 
+/** A scrolling tab: big side margins, cards well apart. */
+@Composable
+private fun TabColumn(content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp),
+        content = content,
+    )
+}
+
 /**
  * "May disconnect when locked": shown while the battery exemption or the maker's step is left
  * ([io.github.anmirror.phone.BackgroundState.showsPrompt]). Fix opens the keep-connected screen.
@@ -247,7 +352,7 @@ private fun KeepConnectedRow(onFix: () -> Unit) {
             },
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(title, style = RowTitle)
             Text(line, style = MaterialTheme.typography.bodyMedium)
         }
         OutlinedButton(onClick = onFix) { Text(stringResource(R.string.keep_row_fix)) }
@@ -268,7 +373,7 @@ private fun FindMyPhoneRow() {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             stringResource(R.string.home_find_title),
-            style = MaterialTheme.typography.titleMedium,
+            style = RowTitle,
             modifier = Modifier.semantics { heading() },
         )
         Text(
@@ -300,7 +405,7 @@ private fun NotifyRow(on: Boolean, access: Boolean, onToggle: (Boolean) -> Unit)
         ) {
             Text(
                 title,
-                style = MaterialTheme.typography.titleMedium,
+                style = RowTitle,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
             Switch(
@@ -339,7 +444,7 @@ private fun MediaRow(on: Boolean, access: Boolean, onToggle: (Boolean) -> Unit) 
         ) {
             Text(
                 title,
-                style = MaterialTheme.typography.titleMedium,
+                style = RowTitle,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
             Switch(
@@ -379,7 +484,7 @@ private fun DndRow(on: Boolean, access: Boolean, mac: DndAvailability?, onToggle
         ) {
             Text(
                 title,
-                style = MaterialTheme.typography.titleMedium,
+                style = RowTitle,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
             Switch(
@@ -431,7 +536,7 @@ private fun ProximityRow(
         ) {
             Text(
                 title,
-                style = MaterialTheme.typography.titleMedium,
+                style = RowTitle,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
             Switch(
@@ -484,7 +589,7 @@ private fun MirrorRow(
         ) {
             Text(
                 title,
-                style = MaterialTheme.typography.titleMedium,
+                style = RowTitle,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
             Switch(
@@ -512,21 +617,6 @@ private fun MirrorRow(
 }
 
 /**
- * "Use as trackpad", shown while connected to a Mac that has the trackpad: it opens the trackpad
- * once the Mac allows it, and until then the line says what to turn on there. No permission and no
- * switch on the phone.
- */
-@Composable
-private fun TrackpadRow(open: Boolean, line: Int?, onOpen: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(onClick = onOpen, enabled = open, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.home_trackpad))
-        }
-        if (line != null) Text(stringResource(line), style = MaterialTheme.typography.bodyMedium)
-    }
-}
-
-/**
  * "Share contacts with your Mac": READ_CONTACTS is asked for only when the switch is turned on. If
  * it was refused, the way back is the app's page in Settings.
  */
@@ -543,7 +633,7 @@ private fun ContactsRow(on: Boolean, granted: Boolean, onToggle: (Boolean) -> Un
         ) {
             Text(
                 title,
-                style = MaterialTheme.typography.titleMedium,
+                style = RowTitle,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
             Switch(
@@ -580,7 +670,7 @@ private fun ClipboardRow(on: Boolean, onToggle: (Boolean) -> Unit) {
     ) {
         Text(
             title,
-            style = MaterialTheme.typography.titleMedium,
+            style = RowTitle,
             modifier = Modifier.weight(1f).semantics { heading() },
         )
         Switch(
@@ -611,7 +701,7 @@ private fun ScreenshotsRow(on: Boolean, access: MediaAccess, onToggle: (Boolean)
         ) {
             Text(
                 title,
-                style = MaterialTheme.typography.titleMedium,
+                style = RowTitle,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
             Switch(
@@ -657,7 +747,7 @@ private fun PhotosRow(on: Boolean, access: MediaAccess, onToggle: (Boolean) -> U
         ) {
             Text(
                 title,
-                style = MaterialTheme.typography.titleMedium,
+                style = RowTitle,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
             Switch(
@@ -713,7 +803,7 @@ private fun BrowseRow(
         ) {
             Text(
                 title,
-                style = MaterialTheme.typography.titleMedium,
+                style = RowTitle,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
             Switch(
@@ -767,7 +857,7 @@ private fun CallsRow(on: Boolean, granted: Boolean, onToggle: (Boolean) -> Unit,
         ) {
             Text(
                 title,
-                style = MaterialTheme.typography.titleMedium,
+                style = RowTitle,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
             Switch(

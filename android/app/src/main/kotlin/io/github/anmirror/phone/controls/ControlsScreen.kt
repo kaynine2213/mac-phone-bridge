@@ -1,7 +1,6 @@
 package io.github.anmirror.phone.controls
 
 import android.view.HapticFeedbackConstants
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -46,11 +45,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.scale
-import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -63,9 +57,11 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.anmirror.phone.ui.IconBadge
+import io.github.anmirror.phone.ui.PathIcon
+import io.github.anmirror.phone.ui.PocketColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -169,6 +165,8 @@ private fun Panel(open: Boolean, buttons: List<ControlButton>, onPress: (Control
             }
         }
 
+        // Coloured by the built-in's own place, so a button keeps its colour when it is moved.
+        val tints = remember { MacControls.builtIn.mapIndexed { i, b -> b.id to PocketColors.cycle[i % PocketColors.cycle.size] }.toMap() }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             buttons.filter { it.on }.chunked(COLUMNS).forEach { row ->
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -179,7 +177,7 @@ private fun Panel(open: Boolean, buttons: List<ControlButton>, onPress: (Control
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
-                                PathIcon(b.icon, MaterialTheme.colorScheme.primary, 30.dp)
+                                IconBadge(b.icon, tints[b.id] ?: PocketColors.Slate, 44.dp)
                                 Text(
                                     b.name,
                                     fontSize = 13.sp,
@@ -228,10 +226,10 @@ private fun SoundKey(
     val scope = rememberCoroutineScope()
     val press by rememberUpdatedState(onPress)
     var down by remember { mutableStateOf(false) }
-    val base = if (filled) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant
+    val base = if (filled) PocketColors.Blue else MaterialTheme.colorScheme.surfaceVariant
     Box(
         modifier = modifier
-            .height(64.dp)
+            .height(68.dp)
             .clip(TileShape)
             .background(base)
             .alpha(if (down) 0.5f else 1f)
@@ -271,7 +269,7 @@ private fun SoundKey(
     ) {
         PathIcon(
             button.icon,
-            if (filled) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+            if (filled) Color.White else MaterialTheme.colorScheme.onSurface,
             28.dp,
         )
     }
@@ -394,16 +392,4 @@ private fun AddDialog(onAdd: (name: String, key: String, modifiers: Int) -> Bool
         confirmButton = { TextButton(onClick = { refused = !onAdd(name, key, modifiers) }) { Text("Add") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )
-}
-
-/** SVG path data on a 24 × 24 grid, drawn as a round 1.8-wide line. */
-@Composable
-private fun PathIcon(data: String, color: Color, size: Dp) {
-    val path = remember(data) { PathParser().parsePathString(data).toPath() }
-    Canvas(modifier = Modifier.size(size)) {
-        val factor = this.size.minDimension / 24f
-        scale(factor, factor, pivot = androidx.compose.ui.geometry.Offset.Zero) {
-            drawPath(path, color, style = Stroke(width = 1.8f, cap = StrokeCap.Round, join = StrokeJoin.Round))
-        }
-    }
 }

@@ -25,7 +25,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.anmirror.feature.mirror.MakerGuidance as FullModeMaker
 import io.github.anmirror.connection.PhoneConnectionState
-import io.github.anmirror.phone.controls.ControlsActivity
+import io.github.anmirror.phone.controls.ControlsPane
+import io.github.anmirror.phone.share.ClipboardSendActivity
 import io.github.anmirror.phone.remote.TrackpadActivity
 import io.github.anmirror.phone.diag.KeepAliveEvent
 import io.github.anmirror.phone.service.BootDecision
@@ -219,7 +220,8 @@ private fun AppRoot(graph: AppGraph) {
                         trackpadOpen = inputOpen(connection, macInput),
                         trackpadLine = trackpadLine(connection, macInput),
                         onOpenTrackpad = { context.startActivity(Intent(context, TrackpadActivity::class.java)) },
-                        onOpenControls = { context.startActivity(Intent(context, ControlsActivity::class.java)) },
+                        onSendClipboard = { context.startActivity(ClipboardSendActivity.intent(context)) },
+                        controls = { ControlsPane(graph) },
                         contactsOn = contactsOn,
                         contactsGranted = contactsGranted,
                         onContactsToggle = graph::setContactsOn,
