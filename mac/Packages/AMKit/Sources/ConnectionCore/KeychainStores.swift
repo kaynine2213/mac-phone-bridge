@@ -3,7 +3,7 @@ import Foundation
 import os
 import Security
 
-/// One generic-password item in the login keychain (legacy file keychain).
+/// One small secret. Pocket keeps it in `DeviceVault`, not the login keychain (see there why).
 public struct KeychainItem: Sendable {
     let service: String
     let account: String
@@ -13,42 +13,14 @@ public struct KeychainItem: Sendable {
         self.account = account
     }
 
-    private var query: [String: Any] {
-        [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service,
-            kSecAttrAccount as String: account,
-            kSecUseDataProtectionKeychain as String: false,
-        ]
-    }
+    private var name: String { service + "." + account }
 
-    public func read() throws -> Data? {
-        var q = query
-        q[kSecReturnData as String] = true
-        q[kSecMatchLimit as String] = kSecMatchLimitOne
-        var result: CFTypeRef?
-        let status = SecItemCopyMatching(q as CFDictionary, &result)
-        if status == errSecItemNotFound { return nil }
-        guard status == errSecSuccess else { throw IdentityError.keychain(status) }
-        return result as? Data
-    }
+    public func read() throws -> Data? { try DeviceVault.read(name) }
 
-    public func write(_ data: Data) throws {
-        let update = SecItemUpdate(query as CFDictionary, [kSecValueData as String: data] as CFDictionary)
-        if update == errSecSuccess { return }
-        guard update == errSecItemNotFound else { throw IdentityError.keychain(update) }
-        var add = query
-        add[kSecValueData as String] = data
-        add[kSecAttrLabel as String] = "Android Mirroring (\(account))"
-        let status = SecItemAdd(add as CFDictionary, nil)
-        guard status == errSecSuccess else { throw IdentityError.keychain(status) }
-    }
+    public func write(_ data: Data) throws { try DeviceVault.write(data, name) }
 
     /// Removes the item; nothing to do if it is not there.
-    public func delete() throws {
-        let status = SecItemDelete(query as CFDictionary)
-        guard status == errSecSuccess || status == errSecItemNotFound else { throw IdentityError.keychain(status) }
-    }
+    public func delete() throws { try DeviceVault.delete(name) }
 }
 
 /// Paired phones as one JSON array in the login keychain.

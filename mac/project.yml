@@ -67,10 +67,10 @@ targets:
       base:
         PRODUCT_NAME: Pocket
         PRODUCT_MODULE_NAME: AndroidMirroring
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.anmirror.mac
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.kaynine.pocket.mac
         INFOPLIST_FILE: App/Info.plist
         GENERATE_INFOPLIST_FILE: NO
-        MARKETING_VERSION: "0.1.0"
+        MARKETING_VERSION: "0.2.0"
         CURRENT_PROJECT_VERSION: "3"
         ENABLE_APP_SANDBOX: NO
         ENABLE_HARDENED_RUNTIME: YES

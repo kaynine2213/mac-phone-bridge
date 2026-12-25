@@ -43,7 +43,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #if DEBUG
         PreviewShots.runIfAsked()
         #endif
-        _ = model
+        model.updater.start()
     }
 
     /// Opening the app again (Finder, Spotlight, Launchpad) shows a window, so the app is reachable

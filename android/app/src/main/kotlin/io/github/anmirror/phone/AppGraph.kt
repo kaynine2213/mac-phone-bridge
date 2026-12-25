@@ -84,6 +84,7 @@ import io.github.anmirror.feature.screenshots.ScreenshotDetector
 import io.github.anmirror.feature.share.ShareReceiver
 import io.github.anmirror.phone.controls.ControlButton
 import io.github.anmirror.phone.controls.MacControls
+import io.github.anmirror.phone.update.PocketUpdater
 import io.github.anmirror.phone.platform.AdbIdentityFiles
 import io.github.anmirror.phone.platform.AndroidKeepAliveTuner
 import io.github.anmirror.phone.platform.AndroidKeystoreIdentity
@@ -176,6 +177,9 @@ class AppGraph private constructor(context: Context) {
         SupervisorJob() + Dispatchers.Default +
             CoroutineExceptionHandler { _, e -> Log.e(TAG, "uncaught in app scope", e) },
     )
+
+    /** Pocket's own updates, from its repository. */
+    val updater = PocketUpdater(app, scope)
 
     /** Created on first use (a Keystore key generation is slow), never on the main thread. */
     val identity: TlsIdentity = object : TlsIdentity {

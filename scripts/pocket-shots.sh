@@ -17,5 +17,6 @@ for mode in light dark; do
   tab 2; shot settings-$mode
 done
 adb shell cmd uimode night no
+open --ez update true; shot home-update
 open --ez offline true; shot home-offline
 tab 1; sleep 1; adb shell input tap $((w * 90 / 100)) $((h * 10 / 100)); shot edit

@@ -5,7 +5,7 @@
     <!-- Onboarding -->
     <string name="onboarding_title">Use your phone from your Mac</string>
     <string name="onboarding_body">Pocket connects this phone to your Mac over your Wi-Fi, so your Mac can see its battery and make it ring.</string>
-    <string name="onboarding_privacy">Nothing leaves the two devices. There is no cloud, no account and no tracking.</string>
+    <string name="onboarding_privacy">Your data stays between the two devices, with no account and no tracking. Pocket only goes online to check for its own updates.</string>
     <string name="onboarding_pair">Pair with your Mac</string>
 
     <!-- Pairing -->

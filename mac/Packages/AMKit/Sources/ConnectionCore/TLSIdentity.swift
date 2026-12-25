@@ -100,7 +100,7 @@ public struct KeychainIdentityProvider: IdentityProvider {
         // No key, or a key whose certificate was never stored (interrupted first run): the
         // key is reused when there is one.
         let key = try existingKey ?? createPrivateKey()
-        let der = try makeSelfSignedCertificate(key: key)
+        let der = try Self.makeSelfSignedCertificate(key: key)
         guard let cert = SecCertificateCreateWithData(nil, der as CFData) else {
             throw IdentityError.certificateCreation("SecCertificateCreateWithData failed")
         }
@@ -205,10 +205,10 @@ public struct KeychainIdentityProvider: IdentityProvider {
         return key
     }
 
-    private func makeSelfSignedCertificate(key: SecKey) throws -> Data {
+    static func makeSelfSignedCertificate(key: SecKey) throws -> Data {
         do {
             let signer = try Certificate.PrivateKey(key)
-            let name = try DistinguishedName { CommonName(Self.commonName) }
+            let name = try DistinguishedName { CommonName(KeychainIdentityProvider.commonName) }
             let now = Date()
             let certificate = try Certificate(
                 version: .v3,

@@ -40,7 +40,7 @@ android {
         targetSdk = libs.versions.androidTargetSdk.get().toInt()
         // CI passes its run number, so every build can update the last one.
         versionCode = 10_000 + (providers.gradleProperty("pocketBuild").orNull?.toInt() ?: 0)
-        versionName = "0.1.${providers.gradleProperty("pocketBuild").orNull ?: "0"}"
+        versionName = "0.2.${providers.gradleProperty("pocketBuild").orNull ?: "0"}"
         // 5.0.1-am2: the helper's own versionName, from the same catalog entry.
         buildConfigField("String", "HELPER_VERSION", "\"${libs.versions.helperVersion.get()}\"")
     }

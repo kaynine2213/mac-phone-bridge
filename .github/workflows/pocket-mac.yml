@@ -28,13 +28,14 @@ jobs:
         run: |
           HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
           sed -i '' "s/CURRENT_PROJECT_VERSION: \"3\"/CURRENT_PROJECT_VERSION: \"${{ github.run_number }}\"/" mac/project.yml
+          sed -i '' "s/MARKETING_VERSION: \"0.2.0\"/MARKETING_VERSION: \"0.2.${{ github.run_number }}\"/" mac/project.yml
           xcodegen --spec mac/project.yml --project mac
           mkdir -p mac/AndroidMirroring.xcodeproj/project.xcworkspace/xcshareddata/swiftpm
           cp mac/Packages/AMKit/Package.resolved mac/AndroidMirroring.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
-      - name: Notification tests
+      - name: Notification, connection and key storage tests
         run: |
           set -o pipefail
-          swift test --force-resolved-versions --package-path mac/Packages/AMKit --filter '^FeatureNotifyTests\.' 2>&1 | tee build.log | tail -15
+          swift test --force-resolved-versions --package-path mac/Packages/AMKit --filter '^(FeatureNotifyTests|ConnectionCoreTests)\.' 2>&1 | tee build.log | tail -15
       - name: Build
         run: |
           set -o pipefail

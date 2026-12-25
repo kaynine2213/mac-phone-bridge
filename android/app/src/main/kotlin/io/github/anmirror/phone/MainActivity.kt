@@ -25,11 +25,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.anmirror.feature.mirror.MakerGuidance as FullModeMaker
 import io.github.anmirror.connection.PhoneConnectionState
 import io.github.anmirror.phone.controls.ControlsPane
 import io.github.anmirror.phone.share.ClipboardSendActivity
+import io.github.anmirror.phone.update.UpdateCard
+import io.github.anmirror.phone.update.UpdateRow
 import io.github.anmirror.phone.remote.TrackpadActivity
 import io.github.anmirror.phone.diag.KeepAliveEvent
 import io.github.anmirror.phone.service.BootDecision
@@ -151,6 +154,10 @@ private fun AppRoot(graph: AppGraph) {
     val background = BackgroundState(backgroundExempt, graph.maker, makerStepDone)
     val context = LocalContext.current
     var screen by rememberSaveable { mutableStateOf(Screen.Main) }
+    LifecycleStartEffect(Unit) {
+        graph.updater.opened()
+        onStopOrDispose { }
+    }
 
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         when (val p = pairing) {
@@ -182,7 +189,7 @@ private fun AppRoot(graph: AppGraph) {
                     onBack = { screen = Screen.Main },
                 )
                 macs == null -> Unit // the store is loading; a blank frame, no flash of onboarding
-                macs.orEmpty().isEmpty() -> OnboardingScreen(onPair = { screen = Screen.Scan })
+                macs.orEmpty().isEmpty() -> OnboardingScreen(onPair = { screen = Screen.Scan }, updateCard = { UpdateCard(graph.updater) })
                 else -> {
                     val mac = macs.orEmpty().maxBy { it.lastConnectedAt }
                     HomeScreen(
@@ -225,6 +232,8 @@ private fun AppRoot(graph: AppGraph) {
                         onOpenTrackpad = { context.startActivity(Intent(context, TrackpadActivity::class.java)) },
                         onSendClipboard = { context.startActivity(ClipboardSendActivity.intent(context)) },
                         controls = { ControlsPane(graph) },
+                        updateCard = { UpdateCard(graph.updater) },
+                        updateRow = { UpdateRow(graph.updater) },
                         contactsOn = contactsOn,
                         contactsGranted = contactsGranted,
                         onContactsToggle = graph::setContactsOn,

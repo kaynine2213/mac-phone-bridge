@@ -3,6 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Pocket installs its own updates (update/PocketUpdater). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- NSD browsing; also what lets a connectedDevice foreground service start (API 34+). -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
@@ -145,6 +148,10 @@
             android:exported="false"
             android:label="@string/trackpad_title"
             android:parentActivityName=".MainActivity" />
+
+        <receiver
+            android:name=".update.InstallReceiver"
+            android:exported="false" />
 
         <!-- Mac controls: shortcuts and sound keys for the Mac, opened from Home and the tile. -->
         <activity

@@ -40,6 +40,8 @@ final class AppModel {
     static let pairingLifetime: TimeInterval = 300
 
     let server: MacServer
+    /// Pocket's own updates, from its repository.
+    let updater = PocketUpdater()
     let phoneStatus = PhoneStatusModel()
     let ring = RingModel()
     let notifications: NotificationsModel
@@ -161,7 +163,7 @@ final class AppModel {
         phoneStore = store
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
         let server = MacServer(
-            identity: KeychainIdentityProvider(),
+            identity: VaultIdentityProvider(),
             phones: store,
             secrets: KeychainSecretStore(),
             macName: Self.computerName(),
@@ -284,7 +286,7 @@ final class AppModel {
             reveal: { NSWorkspace.shared.activateFileViewerSelecting([$0]) }
         )
         self.screenshots = screenshots
-        let bulk = BulkServer(identity: KeychainIdentityProvider())
+        let bulk = BulkServer(identity: VaultIdentityProvider())
         self.bulk = bulk
         let transfers = TransferEngine(
             bulk: bulk,

@@ -102,6 +102,75 @@ actor ServerSide {
     }
 }
 
+/// Pocket's own identity, whose key never enters a keychain.
+@Test func vaultIdentityWorksOverTLS() async throws {
+    let vault = "pocket-tests-" + UUID().uuidString
+    defer { for part in ["-key", "-certificate"] { try? DeviceVault.delete(vault + part) } }
+    let mac = try VaultIdentityProvider(name: vault).identity()
+    let phone = try testIdentity("phone")
+    let phoneFP = phone.fingerprint
+    let server = ServerSide()
+    let listener = try LoopbackListener(identity: mac, acceptPeer: { $0 == phoneFP }) { nw in
+        Task {
+            do { await server.set(try await ControlConnection.open(nw)) } catch { await server.failed() }
+        }
+    }
+    let port = try await listener.start()
+    defer { listener.stop() }
+
+    let client = try await connectClient(port: port, identity: phone, pin: mac.fingerprint)
+    defer { client.close() }
+    #expect(client.peerFingerprint == mac.fingerprint)
+    #expect(client.tlsVersion == .TLSv13)
+
+    var serverConn: ControlConnection?
+    let deadline = ContinuousClock.now + .seconds(30)
+    while serverConn == nil, ContinuousClock.now < deadline {
+        serverConn = await server.connection
+        if serverConn == nil { try await Task.sleep(for: .milliseconds(10)) }
+    }
+    let conn = try #require(serverConn)
+    #expect(conn.peerFingerprint == phoneFP)
+    #expect(conn.peerCertificateDER == phone.certificateDER)
+    let inbox = Inbox(conn.envelopes)
+
+    // The largest message that still fits one frame: its envelope is exactly Frame.maxBytes.
+    var big = AMPairComplete()
+    big.discoveryKey = PairingCrypto.randomBytes(Frame.maxBytes - 32)
+    var probe = try AMEnvelope(channel: .pairing, id: 3, type: .pairComplete, payload: big)
+    while try probe.serializedData().count < Frame.maxBytes {
+        big.discoveryKey.append(0x5A)
+        probe = try AMEnvelope(channel: .pairing, id: 3, type: .pairComplete, payload: big)
+    }
+    while try probe.serializedData().count > Frame.maxBytes {
+        big.discoveryKey.removeLast()
+        probe = try AMEnvelope(channel: .pairing, id: 3, type: .pairComplete, payload: big)
+    }
+    #expect(try probe.serializedData().count == Frame.maxBytes)
+
+    var hello = AMHello()
+    hello.protocolVersion = 1
+    hello.capabilities = ["status.v1", "find.v1"]
+    var status = AMStatusUpdate()
+    status.batteryPercent = 55
+    status.signalLevel = -1
+
+    let id1 = try await client.send(.hello, hello, channel: .system)
+    let id2 = try await client.send(.statusUpdate, status, channel: .status, replyTo: 1)
+    let id3 = try await client.send(.pairComplete, big, channel: .pairing)
+    #expect([id1, id2, id3] == [1, 2, 3])
+
+    let expected = [
+        try AMEnvelope(channel: .system, id: 1, type: .hello, payload: hello),
+        try AMEnvelope(channel: .status, id: 2, replyTo: 1, type: .statusUpdate, payload: status),
+        try AMEnvelope(channel: .pairing, id: 3, type: .pairComplete, payload: big),
+    ]
+    for e in expected {
+        let got = await inbox.next()
+        #expect(got == e)
+    }
+}
+
 @Test func serverRejectsUnpinnedClient() async throws {
     let mac = try testIdentity("mac")
     let stranger = try testIdentity("stranger")

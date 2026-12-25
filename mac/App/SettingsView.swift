@@ -20,6 +20,7 @@ struct SettingsView: View {
             if let errorText {
                 Text(errorText).foregroundStyle(.red)
             }
+            UpdateSettings(updater: model.updater)
             if let phone = model.currentPhone {
                 Section("Contacts") {
                     Toggle("Use phone contacts for caller names", isOn: Binding(
