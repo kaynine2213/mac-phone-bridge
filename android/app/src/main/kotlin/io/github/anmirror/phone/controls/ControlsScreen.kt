@@ -66,6 +66,12 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private const val COLUMNS = 4
+/** Coloured by the built-in's own place, so a button keeps its colour when it is moved. */
+private fun tintOf(b: ControlButton): Color {
+    val i = MacControls.builtIn.indexOfFirst { it.id == b.id }
+    return if (i < 0) PocketColors.Slate else PocketColors.cycle[i % PocketColors.cycle.size]
+}
+
 private val CardShape = RoundedCornerShape(24.dp)
 private val TileShape = RoundedCornerShape(20.dp)
 
@@ -153,7 +159,7 @@ private fun Panel(open: Boolean, buttons: List<ControlButton>, onPress: (Control
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             MacControls.apps[app.coerceIn(MacControls.apps.indices)].buttons.forEach { b ->
-                Tile(onClick = { onPress(b) }, enabled = open, modifier = Modifier.weight(1f).height(60.dp)) {
+                Tile(onClick = { onPress(b) }, enabled = open, modifier = Modifier.weight(1f).height(64.dp)) {
                     Text(
                         b.name,
                         color = MaterialTheme.colorScheme.primary,
@@ -165,19 +171,17 @@ private fun Panel(open: Boolean, buttons: List<ControlButton>, onPress: (Control
             }
         }
 
-        // Coloured by the built-in's own place, so a button keeps its colour when it is moved.
-        val tints = remember { MacControls.builtIn.mapIndexed { i, b -> b.id to PocketColors.cycle[i % PocketColors.cycle.size] }.toMap() }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             buttons.filter { it.on }.chunked(COLUMNS).forEach { row ->
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { b ->
-                        Tile(onClick = { onPress(b) }, enabled = open, modifier = Modifier.weight(1f).heightIn(min = 108.dp)) {
+                        Tile(onClick = { onPress(b) }, enabled = open, modifier = Modifier.weight(1f).height(122.dp)) {
                             Column(
                                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 12.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
-                                IconBadge(b.icon, tints[b.id] ?: PocketColors.Slate, 44.dp)
+                                IconBadge(b.icon, tintOf(b), 44.dp)
                                 Text(
                                     b.name,
                                     fontSize = 13.sp,
@@ -229,7 +233,7 @@ private fun SoundKey(
     val base = if (filled) PocketColors.Blue else MaterialTheme.colorScheme.surfaceVariant
     Box(
         modifier = modifier
-            .height(68.dp)
+            .height(76.dp)
             .clip(TileShape)
             .background(base)
             .alpha(if (down) 0.5f else 1f)
@@ -270,7 +274,8 @@ private fun SoundKey(
         PathIcon(
             button.icon,
             if (filled) Color.White else MaterialTheme.colorScheme.onSurface,
-            28.dp,
+            34.dp,
+            width = 2f,
         )
     }
 }
@@ -282,6 +287,8 @@ private fun EditButtons(buttons: List<ControlButton>, onButtons: (List<ControlBu
         buttons.forEachIndexed { i, b ->
             Column(modifier = Modifier.padding(start = 16.dp, end = 8.dp)) {
                 Row(modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(modifier = Modifier.alpha(if (b.on) 1f else 0.45f)) { IconBadge(b.icon, tintOf(b), 36.dp) }
+                    Spacer(Modifier.size(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(b.name, fontSize = 15.sp, fontWeight = FontWeight.Medium, modifier = Modifier.alpha(if (b.on) 1f else 0.6f))
                         if (b.custom) {

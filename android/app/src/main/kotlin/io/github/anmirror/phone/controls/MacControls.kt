@@ -42,7 +42,7 @@ object MacControls {
         ControlButton("mission_control", "Mission Control", 99, 0, "M3 5h8v6H3zM13 5h8v4h-8zM13 12h8v7h-8zM3 14h8v5H3z"),
         ControlButton("desktop_left", "Desktop left", 123, Mods.CONTROL, "M4 5h16v11H4zM9 20h6M13.500 8l-3 2.500 3 2.500"),
         ControlButton("desktop_right", "Desktop right", 124, Mods.CONTROL, "M4 5h16v11H4zM9 20h6M10.500 8l3 2.500-3 2.500"),
-        ControlButton("notifications", "Notifications", 45, Mods.FN, "M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"),
+        ControlButton("notifications", "Alerts", 45, Mods.FN, "M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"),
         ControlButton(
             "screenshot", "Screenshot", 21, Mods.COMMAND or Mods.SHIFT,
             "M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M9 12h6M12 9v6",

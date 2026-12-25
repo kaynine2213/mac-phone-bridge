@@ -9,7 +9,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -22,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.anmirror.feature.mirror.MakerGuidance as FullModeMaker
 import io.github.anmirror.connection.PhoneConnectionState
@@ -282,7 +285,10 @@ private fun AppRoot(graph: AppGraph) {
 @Composable
 internal fun AppTheme(content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
-    MaterialTheme(colorScheme = if (dark) PocketDark else PocketLight, content = content)
+    MaterialTheme(colorScheme = if (dark) PocketDark else PocketLight) {
+        // Material's body text is spaced out for Roboto; Pocket sets its own type tighter.
+        ProvideTextStyle(LocalTextStyle.current.copy(letterSpacing = 0.sp), content)
+    }
 }
 
 private val PocketLight = lightColorScheme(

@@ -189,7 +189,7 @@ fun HomeScreen(
                                 enabled = connected && clipboardOn, onClick = onSendClipboard, modifier = Modifier.weight(1f),
                             )
                             ActionTile(
-                                "Phone screen", if (mirrorOn && mirrorLine == null) "Ready to show" else "Set up mirroring",
+                                "Phone screen", if (mirrorLine == MirrorRowLine.READY) "Ready to show" else "Set up mirroring",
                                 PocketIcons.PHONE_SCREEN, PocketColors.Plum, enabled = true,
                                 onClick = onSetUpFullMode, modifier = Modifier.weight(1f),
                             )
