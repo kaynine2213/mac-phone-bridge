@@ -66,6 +66,48 @@ State on 25 Dec 2026:
 | Mac: panel, sidebar window, name, icon | Built, panel seen in pictures, never run with a phone. The window has not been seen at all |
 | Mac: `DeviceVault` key storage | See "Known risks" |
 
+## Everything he asked for
+
+Tick these off with him as they are confirmed on the real devices. "Built" means the code is there, not that he has confirmed it.
+
+| He wants | Today |
+|---|---|
+| Notification pop-ups on the Mac, with per-app choices | Built (upstream) |
+| Old notifications gone once dismissed on the phone | Built; the most important thing to confirm |
+| Reply from the notification without mirroring | Built: pop-up and panel |
+| Phone battery in the menu bar; open at login | Built (upstream) |
+| Shared clipboard | Mac to phone is automatic; phone to Mac needs a tap (Android's rule) unless mirroring |
+| Photos that match his library and stay current | Partly: step 4 |
+| Trackpad gesture for notifications | Not built: step 5 |
+| Unified Inbox as a tab, good-looking enough to leave open | Not built: step 2 |
+| Notifications open in that Inbox, never in a browser | Not built: step 2 |
+| Stream and control the phone's screen, with sound | Upstream has it, never set up on his phone: step 6 |
+| Calls from the Mac | Answer, decline, mute, hang up are built. Dialling is not. Call audio stays on the phone or its Buds |
+| A phone app that does something, not a blank page | Built: tabs, home, controls |
+| Mac controls in their own panel, reorder / switch off / add | Built |
+| Buttons that change with the app in front | Picked by hand today: step 3 |
+| Docked mode; home screen widget or Quick Settings tile | Tile built. Docked mode step 3, widget later |
+| Monitor volume and brightness | Try it in step 3; fine if impossible |
+| Small drain on both batteries | Unmeasured |
+
+Button sets he agreed to. Docked: volume and mute, play/pause and skip, Mission Control, previous/next desktop, phone notifications,
+sound output, area screenshot, lock. Undocked: play/pause and volume, next/previous slide, trackpad, lock, find my Mac. By app: browser
+(reopen tab, previous, next), PowerPoint (start, next, black screen), video (back 10s, full screen, skip 10s), calls (mute mic, camera, leave).
+"Find my Mac", "start" for slides and the separate undocked set are not built.
+
+`docs/pocket-mockups/` has the approved mock-ups (HTML source, for a design canvas: read them, they do not open on their own) and
+pictures of how the phone app and the Mac panel look now, with made-up data.
+
+## If something goes wrong in setup
+
+- **`pocket.sh phone` says the key differs:** the phone has a Pocket signed with another key. Look for the right `pocket-signing-key.txt` first.
+  Uninstalling is the last resort: tell him he loses Pocket's phone settings, then pair again.
+- **The phone refuses the install:** Auto Blocker, or the USB debugging prompt was not accepted.
+- **`xcodebuild` fails on the Swift version:** Xcode 26 or later is needed.
+- **Buttons do nothing on the Mac:** Accessibility. Remove Pocket and Mac Phone Bridge from the list, open Pocket, allow it again.
+- **The phone will not connect:** same Wi-Fi, no VPN, Mac Phone Bridge not running, local network allowed for Pocket on the Mac.
+- `scripts/pocket.sh` itself was written without a Mac to run it on. Fix it if a step is wrong; do not work around it by hand each time.
+
 ## Decisions, and why
 
 - **Base:** Mac Phone Bridge, because it resyncs notifications on reconnect and removes the ones already dismissed. That was his

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mac menu bar panel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+.app button{font-family:inherit}
+a{color:#1463d8}a:hover{color:#0d4aa6}
+</style>
+</helmet>
+<div class="app" style="width: 460px; height: 844px; box-sizing: border-box; background: #b9cbe0; color: #15181d; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif; font-size: 14px; line-height: 1.4">
+<div style="height: 32px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: flex-end; gap: 18px; background: #dbe5f0; font-size: 13px; font-weight: 500">
+<span style="display: flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 6px; background: #c2d1e2"><svg aria-hidden="true" width="11" height="17" viewBox="0 0 11 17"><rect x=".8" y=".8" width="9.400" height="15.400" rx="2.400" fill="none" stroke="#15181d" stroke-width="1.400"></rect><rect x="2.600" y="5" width="5.800" height="9.200" rx="1" fill="#15181d"></rect></svg>82%</span>
+<span>Fri 25 Dec</span><span>5:33 pm</span>
+</div>
+<div style="margin: 8px 16px 0; padding: 18px; border-radius: 22px; background: #f7f9fb; box-shadow: 0 18px 44px rgba(28, 48, 74, .24); display: flex; flex-direction: column; gap: 18px">
+<header style="display: flex; align-items: center; justify-content: space-between">
+<div><h1 style="margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em">Galaxy S25 Ultra</h1><div style="font-size: 13px; color: #1b6f40">Connected, 82% battery</div></div>
+<button style="height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: #1463d8; color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer">Show screen</button>
+</header>
+<section aria-label="Notifications" style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 14px; font-weight: 600">3 notifications</h2><button style="padding: 6px 0; border: 0; background: transparent; color: #1463d8; font-size: 13px; font-weight: 500; cursor: pointer">Clear all</button></div>
+<article style="padding: 14px; border-radius: 16px; background: #ffffff; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between"><span style="font-weight: 600">Maya Chen</span><span style="font-size: 12px; color: #59616d">WhatsApp, now</span></div>
+<div>7? I'll book a table for four</div>
+<div style="display: flex; gap: 8px"><input type="text" aria-label="Reply to Maya" value="Perfect, see you there" style="flex: 1; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 14px; border: 1.500px solid #1463d8; border-radius: 20px; background: #ffffff; color: #15181d; font: inherit"><button style="height: 40px; padding: 0 16px; border: 0; border-radius: 20px; background: #1463d8; color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer">Send</button></div>
+</article>
+<article style="padding: 14px; border-radius: 16px; background: #ffffff"><div style="display: flex; justify-content: space-between"><span style="font-weight: 600">Sign-in code</span><span style="font-size: 12px; color: #59616d">Texts, 2 min</span></div><div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 20px; font-weight: 600; letter-spacing: .08em; font-variant-numeric: tabular-nums">000 000</span><button style="height: 36px; padding: 0 14px; border: 0; border-radius: 18px; background: #e3ecf9; color: #0f51b3; font-size: 13px; font-weight: 600; cursor: pointer">Copy code</button></div></article>
+<article style="padding: 14px; border-radius: 16px; background: #ffffff"><div style="display: flex; justify-content: space-between"><span style="font-weight: 600">Dev Patel</span><span style="font-size: 12px; color: #59616d">Messenger, 53 min</span></div><div>Sent you the photos from last night</div></article>
+</section>
+<section aria-label="Recent photos" style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 14px; font-weight: 600">Recent photos</h2><button style="padding: 6px 0; border: 0; background: transparent; color: #1463d8; font-size: 13px; font-weight: 500; cursor: pointer">Open library</button></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<svg role="img" aria-label="Beach photo" viewBox="0 0 90 90" style="width: 100%; border-radius: 14px"><rect width="90" height="90" fill="#bfe0ee"></rect><circle cx="66" cy="22" r="9" fill="#fff4cf"></circle><rect y="42" width="90" height="26" fill="#3f8fb0"></rect><path d="M0 66c24-8 50 4 90-4v28H0z" fill="#eed9ac"></path></svg>
+<svg role="img" aria-label="Hills photo" viewBox="0 0 90 90" style="width: 100%; border-radius: 14px"><rect width="90" height="90" fill="#f7d3b5"></rect><path d="M0 58l26-26 22 22 16-14 26 24v26H0z" fill="#8a6a86"></path><path d="M0 72c30-12 60 6 90-6v24H0z" fill="#4c4a6b"></path></svg>
+<svg role="img" aria-label="Food photo" viewBox="0 0 90 90" style="width: 100%; border-radius: 14px"><rect width="90" height="90" fill="#6d4736"></rect><circle cx="45" cy="46" r="32" fill="#f4efe6"></circle><circle cx="45" cy="46" r="25" fill="#d98a3d"></circle><circle cx="37" cy="40" r="8" fill="#fbe7a6"></circle><path d="M50 56c6-8 10-8 14-6" stroke="#4c7a45" stroke-width="5" fill="none" stroke-linecap="round"></path></svg>
+<svg role="img" aria-label="City at night photo" viewBox="0 0 90 90" style="width: 100%; border-radius: 14px"><rect width="90" height="90" fill="#22304f"></rect><path d="M0 90V52h16V36h16v24h12V24h16v30h14V42h16v48z" fill="#0f182c"></path><path d="M20 44h4M49 34h4M49 44h4M78 52h4M6 62h4" stroke="#f6cf72" stroke-width="4"></path></svg>
+</div>
+</section>
+<section aria-label="Quick actions" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ actions }}" as="a" hint-placeholder-count="4"><button style="height: 76px; border: 0; border-radius: 16px; background: #e9eef4; color: #15181d; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 500; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1463d8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ a.icon }}"></path></svg>{{ a.name }}</button></sc-for>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":460,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { actions: [
+      ['Inbox', 'M4 5h16v11H11l-5 4v-4H4z'],
+      ['Send file', 'M12 16V4M7 9l5-5 5 5M4 16v4h16v-4'],
+      ['Find phone', 'M12 21s7-6.500 7-11.500a7 7 0 0 0-14 0C5 14.500 12 21 12 21zM12 7.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'],
+      ['Quiet hours', 'M19 14.500A8 8 0 0 1 9.500 5a8 8 0 1 0 9.500 9.500z']
+    ].map(([name, icon]) => ({ name, icon })) };
+  }
+}
+</script>
+</body>
+</html>
