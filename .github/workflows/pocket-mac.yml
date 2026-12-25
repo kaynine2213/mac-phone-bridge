@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-26, macos-15, macos-15-intel]
+        runner: [macos-15, macos-26]
     name: macapp-${{ matrix.runner }}
     runs-on: ${{ matrix.runner }}
     env:
@@ -31,6 +31,10 @@ jobs:
           xcodegen --spec mac/project.yml --project mac
           mkdir -p mac/AndroidMirroring.xcodeproj/project.xcworkspace/xcshareddata/swiftpm
           cp mac/Packages/AMKit/Package.resolved mac/AndroidMirroring.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+      - name: Notification tests
+        run: |
+          set -o pipefail
+          swift test --force-resolved-versions --package-path mac/Packages/AMKit --filter '^FeatureNotifyTests\.' 2>&1 | tee build.log | tail -15
       - name: Build
         run: |
           set -o pipefail
@@ -43,7 +47,7 @@ jobs:
           done
       - name: Say what failed
         if: failure()
-        run: grep -E "error:" build.log | sort -u | head -40 | sed 's|.*/mac/||' | while IFS= read -r l; do echo "::error::$l"; done
+        run: grep -E "error:|recorded an issue" build.log | sort -u | head -40 | sed 's|.*/mac/||' | while IFS= read -r l; do echo "::error::$l"; done
       - name: Photograph the panel
         continue-on-error: true
         run: |

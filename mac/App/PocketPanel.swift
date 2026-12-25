@@ -195,7 +195,7 @@ struct PocketPanel<More: View>: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 18)
                 .padding(.horizontal, 16)
-                .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             } else if state.alerts.count <= 3 {
                 rows
             } else {
@@ -323,7 +323,8 @@ private struct AlertCard: View {
             }
         }
         .padding(11)
-        .background(.quaternary.opacity(hovering ? 0.8 : 0.5), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.primary.opacity(hovering ? 0.16 : 0.07)))
         .onHover { hovering = $0 }
         .accessibilityElement(children: .contain)
     }
