@@ -1,0 +1,63 @@
+# Builds Pocket's Mac app (ad-hoc signed) and photographs its panel. Several machine types are asked
+# at once, because GitHub's Mac machines are often busy; whichever starts does the whole job.
+name: pocket-mac
+on:
+  push:
+    branches: [pocket]
+    paths: ['mac/**', '.github/workflows/pocket-mac.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  macapp:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, macos-15, macos-15-intel]
+    name: macapp-${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Newest Xcode
+        run: |
+          app=$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|rc' | sort -V | tail -1)
+          sudo xcode-select -s "$app"; xcodebuild -version
+      - name: Project
+        run: |
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+          sed -i '' "s/CURRENT_PROJECT_VERSION: \"3\"/CURRENT_PROJECT_VERSION: \"${{ github.run_number }}\"/" mac/project.yml
+          xcodegen --spec mac/project.yml --project mac
+          mkdir -p mac/AndroidMirroring.xcodeproj/project.xcworkspace/xcshareddata/swiftpm
+          cp mac/Packages/AMKit/Package.resolved mac/AndroidMirroring.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+      - name: Build
+        run: |
+          set -o pipefail
+          for c in Debug Release; do
+            [ $c = Debug ] && arch="$(uname -m)" || arch=arm64
+            xcodebuild -project mac/AndroidMirroring.xcodeproj -scheme AndroidMirroring -configuration $c -derivedDataPath dd \
+              -destination 'generic/platform=macOS' ARCHS="$arch" ONLY_ACTIVE_ARCH=NO -disableAutomaticPackageResolution \
+              CODE_SIGN_IDENTITY=- build 2>&1 | tee build.log | grep -E "error:|warning: unre|BUILD" || true
+            grep -q "BUILD SUCCEEDED" build.log || exit 1
+          done
+      - name: Say what failed
+        if: failure()
+        run: grep -E "error:" build.log | sort -u | head -40 | sed 's|.*/mac/||' | while IFS= read -r l; do echo "::error::$l"; done
+      - name: Photograph the panel
+        continue-on-error: true
+        run: |
+          mkdir -p shots
+          POCKET_SHOTS="$PWD/shots" dd/Build/Products/Debug/Pocket.app/Contents/MacOS/Pocket & p=$!
+          for i in $(seq 60); do kill -0 $p 2>/dev/null || break; sleep 1; done; kill $p 2>/dev/null || true
+          ls -la shots
+          gh release upload pocket-screenshots shots/*.png --clobber --repo "$GITHUB_REPOSITORY"
+      - name: Publish
+        run: |
+          app=dd/Build/Products/Release/Pocket.app
+          codesign --verify --deep --strict "$app"
+          lipo -info "$app/Contents/MacOS/Pocket"
+          ditto -c -k --keepParent "$app" Pocket-mac.zip
+          gh release view pocket-mac --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create pocket-mac --repo "$GITHUB_REPOSITORY" --prerelease --title "Pocket for Mac" --notes "The latest test build of Pocket for Mac (Apple silicon)."
+          gh release upload pocket-mac Pocket-mac.zip --clobber --repo "$GITHUB_REPOSITORY"

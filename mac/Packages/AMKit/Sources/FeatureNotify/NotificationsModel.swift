@@ -180,6 +180,27 @@ public final class NotificationsModel {
         // The default action (a click on the body) does nothing else.
     }
 
+    /// Clears one notification on the phone and here (the menu bar panel). Nothing without a phone.
+    public func dismiss(key: String) async {
+        guard phoneID != nil else { return }
+        var dismiss = AMDismissNotification()
+        dismiss.key = key
+        await send(.notifyDismiss, dismiss)
+        var gone = AMNotificationRemoved()
+        gone.key = key
+        removed(gone)
+    }
+
+    /// Answers a notification through its reply action (the menu bar panel).
+    public func reply(key: String, actionIndex: UInt32, text: String) async {
+        guard phoneID != nil else { return }
+        var invoke = AMInvokeAction()
+        invoke.key = key
+        invoke.actionIndex = actionIndex
+        invoke.replyText = text
+        await send(.notifyInvoke, invoke)
+    }
+
     // MARK: Settings
 
     public func settings(for phoneID: String) -> NotifySettings { load(phoneID) }

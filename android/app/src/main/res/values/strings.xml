@@ -10,14 +10,14 @@
 
     <!-- Pairing -->
     <string name="pair_title">Pair with your Mac</string>
-    <string name="pair_instructions">On your Mac, open Mac Phone Bridge and choose Pair a Phone. Then scan the code it shows.</string>
+    <string name="pair_instructions">On your Mac, open Pocket and choose Pair a Phone. Then scan the code it shows.</string>
     <string name="pair_scan">Scan the code</string>
     <string name="pair_scan_prompt">Point your camera at the code on your Mac</string>
     <string name="pair_permission_notifications">Pocket shows a notification while it is connected to your Mac.</string>
     <string name="pair_permission_camera">Pocket needs the camera to scan the code on your Mac.</string>
     <string name="pair_permission_local_network">Pocket needs access to your local network to find your Mac.</string>
     <string name="pair_camera_denied">Without the camera, the code can\'t be scanned. Allow camera access in Settings, then try again.</string>
-    <string name="pair_bad_code">That isn\'t a Mac Phone Bridge code. Scan the code on your Mac.</string>
+    <string name="pair_bad_code">That isn\'t a Pocket code. Scan the code on your Mac.</string>
     <string name="pair_connecting">Connecting to %1$s…</string>
     <string name="pair_code_title">Does your Mac show this code?</string>
     <string name="pair_code_description">Pairing code %1$s</string>
@@ -39,7 +39,7 @@
     <string name="pair_failure_bad_secret">That code didn\'t work. Show a new code on your Mac.</string>
     <string name="pair_failure_rejected">Pairing was cancelled.</string>
     <string name="pair_failure_timed_out">Pairing timed out. Try again.</string>
-    <string name="pair_failure_protocol_mismatch">Update Mac Phone Bridge on both devices.</string>
+    <string name="pair_failure_protocol_mismatch">Update Pocket on both devices.</string>
 
     <!-- Home: connection states (PhoneConnectionState) -->
     <string name="state_connected">Connected to %1$s</string>
@@ -47,7 +47,7 @@
     <string name="state_looking_unnamed">Looking for your Mac…</string>
     <string name="state_not_recognized">Your Mac doesn\'t recognise this phone any more. Pair again.</string>
     <string name="state_busy">Your Mac is connected to another phone.</string>
-    <string name="state_incompatible">Update Mac Phone Bridge on both devices.</string>
+    <string name="state_incompatible">Update Pocket on both devices.</string>
     <string name="state_stopped">Not running.</string>
     <string name="home_retry">Try now</string>
     <string name="forget_failed">Could not forget this Mac right now. Try again in a moment.</string>
@@ -105,8 +105,8 @@
     <string name="keyboard_rail_hint">Swipe up with two fingers on the sides for the trackpad</string>
     <string name="keyboard_sounds">Key sounds</string>
     <string name="keyboard_haptics">Key vibration</string>
-    <string name="trackpad_mac_off">Turn on pointer control in Mac Phone Bridge\'s settings on your Mac.</string>
-    <string name="trackpad_mac_needs_accessibility">Allow Mac Phone Bridge in your Mac\'s Accessibility settings.</string>
+    <string name="trackpad_mac_off">Turn on pointer control in Pocket\'s settings on your Mac.</string>
+    <string name="trackpad_mac_needs_accessibility">Allow Pocket in your Mac\'s Accessibility settings.</string>
     <!-- TalkBack label of the trackpad surface. -->
     <string name="trackpad_surface_label">Trackpad. Move one finger to move the pointer, tap to click, tap with two fingers to right-click, drag with two fingers to scroll.</string>
     <!-- Home: calls on the Mac -->
@@ -151,7 +151,7 @@
     <string name="clipboard_image_too_large">Image is too large to send</string>
     <string name="clipboard_image_already_on_mac">Your Mac already has this image</string>
     <!-- The Mac app is older and takes text only. -->
-    <string name="clipboard_image_not_supported">Update Mac Phone Bridge on your Mac to send images</string>
+    <string name="clipboard_image_not_supported">Update Pocket on your Mac to send images</string>
     <!-- "Sent to %1$s" when the Mac's name is not known. -->
     <string name="clipboard_mac_unnamed">your Mac</string>
 

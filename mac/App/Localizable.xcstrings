@@ -56,24 +56,24 @@
         }
       }
     },
-    "Mac Phone Bridge, phone connected": {
+    "Pocket, phone connected": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mac Phone Bridge, phone connected"
+            "value": "Pocket, phone connected"
           }
         }
       }
     },
-    "Mac Phone Bridge, phone not connected": {
+    "Pocket, phone not connected": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mac Phone Bridge, phone not connected"
+            "value": "Pocket, phone not connected"
           }
         }
       }
@@ -166,13 +166,13 @@
         }
       }
     },
-    "Quit Mac Phone Bridge": {
+    "Quit Pocket": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quit Mac Phone Bridge"
+            "value": "Quit Pocket"
           }
         }
       }
@@ -199,13 +199,13 @@
         }
       }
     },
-    "Scan this with the Mac Phone Bridge app on your phone": {
+    "Scan this with the Pocket app on your phone": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scan this with the Mac Phone Bridge app on your phone"
+            "value": "Scan this with the Pocket app on your phone"
           }
         }
       }
@@ -705,13 +705,13 @@
         }
       }
     },
-    "Allow notifications for Mac Phone Bridge in System Settings.": {
+    "Allow notifications for Pocket in System Settings.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allow notifications for Mac Phone Bridge in System Settings."
+            "value": "Allow notifications for Pocket in System Settings."
           }
         }
       }
@@ -2048,24 +2048,24 @@
         }
       }
     },
-    "Allow Mac Phone Bridge to read your Focus status in System Settings.": {
+    "Allow Pocket to read your Focus status in System Settings.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allow Mac Phone Bridge to read your Focus status in System Settings."
+            "value": "Allow Pocket to read your Focus status in System Settings."
           }
         }
       }
     },
-    "This build of Mac Phone Bridge can't read Focus status.": {
+    "This build of Pocket can't read Focus status.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This build of Mac Phone Bridge can't read Focus status."
+            "value": "This build of Pocket can't read Focus status."
           }
         }
       }
@@ -2334,13 +2334,13 @@
         }
       }
     },
-    "Allow Bluetooth for Mac Phone Bridge in System Settings.": {
+    "Allow Bluetooth for Pocket in System Settings.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allow Bluetooth for Mac Phone Bridge in System Settings."
+            "value": "Allow Bluetooth for Pocket in System Settings."
           }
         }
       }
@@ -2378,13 +2378,13 @@
         }
       }
     },
-    "Allow Nearby devices for Mac Phone Bridge on the phone.": {
+    "Allow Nearby devices for Pocket on the phone.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allow Nearby devices for Mac Phone Bridge on the phone."
+            "value": "Allow Nearby devices for Pocket on the phone."
           }
         }
       }
@@ -2466,13 +2466,13 @@
         }
       }
     },
-    "Allow Mac Phone Bridge in System Settings › Privacy & Security › Accessibility.": {
+    "Allow Pocket in System Settings › Privacy & Security › Accessibility.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allow Mac Phone Bridge in System Settings › Privacy & Security › Accessibility."
+            "value": "Allow Pocket in System Settings › Privacy & Security › Accessibility."
           }
         }
       }

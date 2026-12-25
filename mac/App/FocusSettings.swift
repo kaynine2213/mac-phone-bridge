@@ -69,9 +69,9 @@ struct FocusSettings: View {
     private var macToPhone: LocalizedStringResource? {
         switch focus.authorization {
         case .denied, .notDetermined:
-            return "Allow Mac Phone Bridge to read your Focus status in System Settings."
+            return "Allow Pocket to read your Focus status in System Settings."
         case .unavailable:
-            return "This build of Mac Phone Bridge can't read Focus status."
+            return "This build of Pocket can't read Focus status."
         case .authorized:
             guard let applies = focus.phoneAvailability?.applies else { return nil }
             if applies.enabled { return "Focus on this Mac turns on Do Not Disturb on your phone." }

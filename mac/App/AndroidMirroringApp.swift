@@ -8,12 +8,13 @@ struct AndroidMirroringApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            MenuContent(model: model)
+            PocketPanelHost(model: model)
         } label: {
             // Template symbol, dimmed while no phone is connected; battery text beside it once the
             // phone has reported.
             MenuBarLabel(model: model)
         }
+        .menuBarExtraStyle(.window)
 
         Window("Pair a phone", id: WindowID.pairing) {
             PairingWindow(model: model)
@@ -39,6 +40,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// The notification centre's delegate must be set before launch finishes, or a click that
     /// relaunched the app is lost: creating the model creates the presenter that sets it.
     func applicationWillFinishLaunching(_ notification: Notification) {
+        #if DEBUG
+        PreviewShots.runIfAsked()
+        #endif
         _ = model
     }
 

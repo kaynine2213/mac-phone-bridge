@@ -19,6 +19,8 @@ public struct HistoryEntry: Codable, Equatable, Identifiable, Sendable {
     public var postedAt: Date
     /// Still on the phone, as far as this Mac knows. Not saved: unknown until the phone says again.
     public var live: Bool
+    /// The action that takes a typed reply, while the notification is on the phone. Not saved.
+    public var replyIndex: UInt32?
 
     enum CodingKeys: String, CodingKey { case id, phoneID, key, package, appName, title, text, code, postedAt }
 
@@ -102,7 +104,9 @@ public final class NotificationHistory {
     public func record(_ n: AMPhoneNotification, title: String, phoneID: String) {
         guard retentionDays > 0, !(title.isEmpty && n.text.isEmpty) else { return }
         let code = OneTimeCode.detect(title: n.title, text: n.text)
+        let replyIndex = n.actions.first { $0.isReply }?.index
         if let i = entries.firstIndex(where: { $0.live && $0.phoneID == phoneID && $0.key == n.key }) {
+            entries[i].replyIndex = replyIndex
             var entry = entries[i]
             guard entry.title != title || entry.text != n.text else { return }
             entry.title = title
@@ -116,9 +120,11 @@ public final class NotificationHistory {
                 entries[i] = entry
             }
         } else {
-            entries.insert(HistoryEntry(phoneID: phoneID, key: n.key, package: n.package,
-                                        appName: n.appName.isEmpty ? n.package : n.appName,
-                                        title: title, text: n.text, code: code, postedAt: now()), at: 0)
+            var entry = HistoryEntry(phoneID: phoneID, key: n.key, package: n.package,
+                                     appName: n.appName.isEmpty ? n.package : n.appName,
+                                     title: title, text: n.text, code: code, postedAt: now())
+            entry.replyIndex = replyIndex
+            entries.insert(entry, at: 0)
         }
         prune()
         scheduleSave()

@@ -46,7 +46,7 @@ final class AppModel {
     /// Phone notifications kept after they are gone (Settings: "Keep notification history").
     let notificationHistory: NotificationHistory
     /// The Phone window's selected tab, so the menu can open it on Notifications.
-    var phoneTab: PhoneTab = .send
+    var phoneTab: PhoneTab = .notifications
     let calls: CallModel
     let clipboard: ClipboardModel
     /// One-click hotspot: the phone turns its hotspot on, this Mac joins it.
@@ -510,7 +510,7 @@ final class AppModel {
     }
 
     var menuBarAccessibilityLabel: LocalizedStringResource {
-        isConnected ? "Mac Phone Bridge, phone connected" : "Mac Phone Bridge, phone not connected"
+        isConnected ? "Pocket, phone connected" : "Pocket, phone not connected"
     }
 
     /// Find my phone is offered only while the connected phone shares `find.v1`.
@@ -716,7 +716,7 @@ final class AppModel {
     /// Spoken label for the menu-bar item when status is showing.
     var menuBarStatusAccessibilityLabel: String? {
         guard isConnected, let status = phoneStatus.status else { return nil }
-        return String(localized: "Mac Phone Bridge, phone connected") + ", " + StatusFormatter.accessibilityLabel(status)
+        return String(localized: "Pocket, phone connected") + ", " + StatusFormatter.accessibilityLabel(status)
     }
 
     // MARK: mirroring
