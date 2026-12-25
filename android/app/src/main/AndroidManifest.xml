@@ -146,6 +146,25 @@
             android:label="@string/trackpad_title"
             android:parentActivityName=".MainActivity" />
 
+        <!-- Mac controls: shortcuts and sound keys for the Mac, opened from Home and the tile. -->
+        <activity
+            android:name=".controls.ControlsActivity"
+            android:exported="false"
+            android:label="@string/controls_title"
+            android:launchMode="singleTop"
+            android:parentActivityName=".MainActivity" />
+
+        <service
+            android:name=".controls.ControlsTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_controls"
+            android:label="@string/controls_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <!-- Cancel on a transfer notification; only this app's PendingIntent reaches it. -->
         <receiver
             android:name=".service.TransferActionReceiver"

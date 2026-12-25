@@ -94,6 +94,7 @@ fun HomeScreen(
     trackpadOpen: Boolean,
     trackpadLine: Int?,
     onOpenTrackpad: () -> Unit,
+    onOpenControls: () -> Unit,
     contactsOn: Boolean,
     contactsGranted: Boolean,
     onContactsToggle: (Boolean) -> Unit,
@@ -159,6 +160,7 @@ fun HomeScreen(
         } else if (state !is PhoneConnectionState.Connected) {
             Button(onClick = onRetry, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.home_retry)) }
         }
+        Button(onClick = onOpenControls, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.controls_title)) }
         if (keepPrompt) KeepConnectedRow(onFix = onKeepFix)
         NotifyRow(on = notifyOn, access = notifyAccess, onToggle = onNotifyToggle)
         MediaRow(on = mediaControlOn, access = notifyAccess, onToggle = onMediaControlToggle)

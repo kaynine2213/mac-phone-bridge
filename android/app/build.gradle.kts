@@ -34,11 +34,13 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.anmirror.phone"
+        // Pocket is its own app, installed beside Mac Phone Bridge. The namespace stays upstream's.
+        applicationId = "io.github.kaynine.pocket"
         minSdk = libs.versions.androidMinSdk.get().toInt()
         targetSdk = libs.versions.androidTargetSdk.get().toInt()
-        versionCode = 9003
-        versionName = "0.9.0-beta.3"
+        // CI passes its run number, so every build can update the last one.
+        versionCode = 10_000 + (providers.gradleProperty("pocketBuild").orNull?.toInt() ?: 0)
+        versionName = "0.1.${providers.gradleProperty("pocketBuild").orNull ?: "0"}"
         // 5.0.1-am2: the helper's own versionName, from the same catalog entry.
         buildConfigField("String", "HELPER_VERSION", "\"${libs.versions.helperVersion.get()}\"")
     }

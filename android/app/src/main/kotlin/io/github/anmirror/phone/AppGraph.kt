@@ -82,6 +82,8 @@ import io.github.anmirror.feature.proximity.ProximityBeacon
 import io.github.anmirror.feature.screenshots.MediaStoreImageQuery
 import io.github.anmirror.feature.screenshots.ScreenshotDetector
 import io.github.anmirror.feature.share.ShareReceiver
+import io.github.anmirror.phone.controls.ControlButton
+import io.github.anmirror.phone.controls.MacControls
 import io.github.anmirror.phone.platform.AdbIdentityFiles
 import io.github.anmirror.phone.platform.AndroidKeepAliveTuner
 import io.github.anmirror.phone.platform.AndroidKeystoreIdentity
@@ -527,6 +529,16 @@ class AppGraph private constructor(context: Context) {
     fun setKeyHapticsOn(on: Boolean) {
         inputPrefs.edit { putBoolean(KEY_KEY_HAPTICS_ON, on) }
         _keyHapticsOn.value = on
+    }
+
+    private val _controlButtons = MutableStateFlow(MacControls.decode(inputPrefs.getString(KEY_CONTROL_BUTTONS, null)))
+
+    /** The Mac controls screen's shortcuts, in the user's order, with the switched-off ones. */
+    val controlButtons: StateFlow<List<ControlButton>> = _controlButtons.asStateFlow()
+
+    fun setControlButtons(buttons: List<ControlButton>) {
+        inputPrefs.edit { putString(KEY_CONTROL_BUTTONS, MacControls.encode(buttons)) }
+        _controlButtons.value = buttons
     }
 
     private val mirrorPrefs = app.getSharedPreferences("mirror", Context.MODE_PRIVATE)
@@ -1458,6 +1470,7 @@ class AppGraph private constructor(context: Context) {
         private const val KEY_VOLUME_KEYS_ON = "volume_keys_change_slides"
         private const val KEY_KEY_SOUNDS_ON = "key_sounds"
         private const val KEY_KEY_HAPTICS_ON = "key_haptics"
+        private const val KEY_CONTROL_BUTTONS = "control_buttons"
         private const val KEY_MAKER_STEP_DONE = "maker_step_done"
         private const val KEY_MIRROR_ON = "allow_mirror"
 

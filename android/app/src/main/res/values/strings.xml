@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Mac Phone Bridge</string>
+    <string name="app_name">Pocket</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">Use your phone from your Mac</string>
-    <string name="onboarding_body">Mac Phone Bridge connects this phone to your Mac over your Wi-Fi, so your Mac can see its battery and make it ring.</string>
+    <string name="onboarding_body">Pocket connects this phone to your Mac over your Wi-Fi, so your Mac can see its battery and make it ring.</string>
     <string name="onboarding_privacy">Nothing leaves the two devices. There is no cloud, no account and no tracking.</string>
     <string name="onboarding_pair">Pair with your Mac</string>
 
@@ -13,9 +13,9 @@
     <string name="pair_instructions">On your Mac, open Mac Phone Bridge and choose Pair a Phone. Then scan the code it shows.</string>
     <string name="pair_scan">Scan the code</string>
     <string name="pair_scan_prompt">Point your camera at the code on your Mac</string>
-    <string name="pair_permission_notifications">Mac Phone Bridge shows a notification while it is connected to your Mac.</string>
-    <string name="pair_permission_camera">Mac Phone Bridge needs the camera to scan the code on your Mac.</string>
-    <string name="pair_permission_local_network">Mac Phone Bridge needs access to your local network to find your Mac.</string>
+    <string name="pair_permission_notifications">Pocket shows a notification while it is connected to your Mac.</string>
+    <string name="pair_permission_camera">Pocket needs the camera to scan the code on your Mac.</string>
+    <string name="pair_permission_local_network">Pocket needs access to your local network to find your Mac.</string>
     <string name="pair_camera_denied">Without the camera, the code can\'t be scanned. Allow camera access in Settings, then try again.</string>
     <string name="pair_bad_code">That isn\'t a Mac Phone Bridge code. Scan the code on your Mac.</string>
     <string name="pair_connecting">Connecting to %1$s…</string>
@@ -70,7 +70,7 @@
     <string name="home_find_granted">Allowed. Your Mac can ring this phone even in Do Not Disturb.</string>
     <!-- Home: show notifications on the Mac -->
     <string name="home_notify_title">Show notifications on your Mac</string>
-    <string name="home_notify_needs_access">Mac Phone Bridge needs notification access to do this. Allow it in Settings.</string>
+    <string name="home_notify_needs_access">Pocket needs notification access to do this. Allow it in Settings.</string>
     <string name="home_notify_allow">Allow notification access</string>
     <string name="home_media_title">Control media from your Mac</string>
     <!-- Home: Do Not Disturb sync with the Mac's Focus (F-11); the Allow button reuses home_find_allow. -->
@@ -81,12 +81,12 @@
     <string name="home_dnd_mac_off">Turn on Focus sync in your Mac\'s settings.</string>
     <string name="home_dnd_mac_needs_focus_access">Allow Focus status access in your Mac\'s settings.</string>
     <string name="home_dnd_mac_cant_read_focus">Your Mac can\'t read Focus status in this build.</string>
-    <string name="home_dnd_needs_access">Mac Phone Bridge needs Do Not Disturb access to apply your Mac\'s Focus here. Allow it in Settings.</string>
+    <string name="home_dnd_needs_access">Pocket needs Do Not Disturb access to apply your Mac\'s Focus here. Allow it in Settings.</string>
     <!-- TalkBack for the row's Allow button, so it is told apart from Find my phone's. -->
     <string name="home_dnd_allow_description">Allow Do Not Disturb access for Focus sync</string>
     <!-- Home: the phone's Bluetooth beacon for the Mac's auto-lock (F-15). -->
     <string name="home_proximity_title">Let your Mac lock when you walk away</string>
-    <string name="home_proximity_needs_permission">Mac Phone Bridge needs the Nearby devices permission to do this. Allow it in Settings.</string>
+    <string name="home_proximity_needs_permission">Pocket needs the Nearby devices permission to do this. Allow it in Settings.</string>
     <string name="home_proximity_allow">Allow Nearby devices</string>
     <string name="home_proximity_bluetooth_off">Turn on Bluetooth to use this.</string>
     <string name="home_proximity_unsupported">This phone can\'t advertise over Bluetooth.</string>
@@ -113,12 +113,12 @@
     <string name="trackpad_surface_label">Trackpad. Move one finger to move the pointer, tap to click, tap with two fingers to right-click, drag with two fingers to scroll.</string>
     <!-- Home: calls on the Mac -->
     <string name="home_calls_title">Calls on your Mac</string>
-    <string name="home_calls_needs_permission">Mac Phone Bridge needs access to your phone\'s call state to do this. Allow it in Settings.</string>
+    <string name="home_calls_needs_permission">Pocket needs access to your phone\'s call state to do this. Allow it in Settings.</string>
     <string name="home_calls_allow">Allow phone access</string>
 
     <!-- Home: share contacts with the Mac -->
     <string name="home_contacts_title">Share contacts with your Mac</string>
-    <string name="home_contacts_needs_permission">Mac Phone Bridge needs access to your contacts to do this. Allow it in Settings.</string>
+    <string name="home_contacts_needs_permission">Pocket needs access to your contacts to do this. Allow it in Settings.</string>
     <string name="home_contacts_allow">Allow contacts access</string>
     <string name="home_find_allow">Allow Do Not Disturb access</string>
 
@@ -126,7 +126,7 @@
     <string name="home_clipboard_title">Share clipboard with your Mac</string>
     <string name="home_screenshots_title">Send screenshots to your Mac</string>
     <string name="home_screenshots_partial">With access to only some photos, new screenshots can\'t be found. Allow all photos to send screenshots.</string>
-    <string name="home_screenshots_needs_permission">Mac Phone Bridge needs access to your photos to do this. Allow it in Settings.</string>
+    <string name="home_screenshots_needs_permission">Pocket needs access to your photos to do this. Allow it in Settings.</string>
     <string name="home_screenshots_allow">Allow access to all photos</string>
     <string name="home_photos_title">Show recent photos on your Mac</string>
     <string name="home_photos_partial">Only the photos you picked are shown on your Mac.</string>
@@ -218,30 +218,30 @@
     <!-- Service notification -->
     <string name="channel_connection">Connection</string>
     <string name="channel_connection_description">Shows whether this phone is connected to your Mac.</string>
-    <string name="reconnect_title">Mac Phone Bridge stopped</string>
+    <string name="reconnect_title">Pocket stopped</string>
     <string name="reconnect_text">Tap to reconnect to your Mac.</string>
 
     <!-- Keep connected when locked: the battery exemption step after pairing, and the home row while it is left. -->
     <string name="keep_title">Stay connected when the phone is locked</string>
-    <string name="keep_body">To save battery, Android may stop Mac Phone Bridge while the screen is off. Your Mac then can\'t ring the phone or show its notifications.</string>
+    <string name="keep_body">To save battery, Android may stop Pocket while the screen is off. Your Mac then can\'t ring the phone or show its notifications.</string>
     <string name="keep_allow">Allow in the background</string>
     <string name="keep_maker_intro">On this phone, also turn this on:</string>
     <string name="keep_open_settings">Open app settings</string>
     <string name="keep_done">Done</string>
     <string name="keep_not_now">Not now</string>
     <string name="keep_row_title">May disconnect when locked</string>
-    <string name="keep_row_line">Allow Mac Phone Bridge to run in the background.</string>
+    <string name="keep_row_line">Allow Pocket to run in the background.</string>
     <string name="keep_row_fix">Fix</string>
     <!-- Neither the exemption dialog nor any Settings page could be opened on this phone. -->
     <string name="keep_settings_unavailable">Settings couldn\'t be opened on this phone.</string>
     <!-- The maker's own battery setting, by Build.MANUFACTURER. Only the vivo path has been seen on a real phone. -->
-    <string name="keep_maker_vivo">Settings › Battery › Background power consumption management › Mac Phone Bridge › Allow</string>
+    <string name="keep_maker_vivo">Settings › Battery › Background power consumption management › Pocket › Allow</string>
     <!-- Some vivo builds have it under App info instead (the Open app settings button). -->
     <string name="keep_maker_vivo_fallback">If it isn\'t there: App info › Battery › Unrestricted</string>
-    <string name="keep_maker_xiaomi">Settings › Apps › Manage apps › Mac Phone Bridge › Autostart on, and Battery saver › No restrictions</string>
-    <string name="keep_maker_oppo">Settings › Apps › App management › Mac Phone Bridge › Battery usage › Allow background activity</string>
-    <string name="keep_maker_samsung">Settings › Battery › Background usage limits › Never sleeping apps › add Mac Phone Bridge</string>
-    <string name="keep_maker_huawei">Settings › Battery › App launch › Mac Phone Bridge › Manage manually, with Run in background on</string>
+    <string name="keep_maker_xiaomi">Settings › Apps › Manage apps › Pocket › Autostart on, and Battery saver › No restrictions</string>
+    <string name="keep_maker_oppo">Settings › Apps › App management › Pocket › Battery usage › Allow background activity</string>
+    <string name="keep_maker_samsung">Settings › Battery › Background usage limits › Never sleeping apps › add Pocket</string>
+    <string name="keep_maker_huawei">Settings › Battery › App launch › Pocket › Manage manually, with Run in background on</string>
 
     <!-- Full mode (F-17): "Allow your Mac to show this screen" on Home, the one-time setup with Wireless debugging. -->
     <string name="home_mirror_title">Allow your Mac to show this screen</string>
@@ -262,7 +262,7 @@
     <string name="full_step_1">Turn on Developer options: open Settings › About phone and tap Build number seven times.</string>
     <string name="full_step_2">In Developer options, turn on Wireless debugging and allow it on this network.</string>
     <string name="full_step_3">Tap “Pair device with pairing code” and keep that screen open.</string>
-    <string name="full_step_4">Pull down the notification from Mac Phone Bridge and type the code there.</string>
+    <string name="full_step_4">Pull down the notification from Pocket and type the code there.</string>
     <string name="full_open_developer_options">Open Developer options</string>
     <string name="full_start_pairing">Start pairing</string>
     <string name="full_status_looking">Looking for the pairing service…</string>
@@ -277,7 +277,7 @@
     <string name="full_error_invalid">Enter the six-digit code (and the port, if asked).</string>
     <string name="full_error_timeout">That took too long. Try again.</string>
     <string name="full_connect_failed">Couldn\'t connect to Wireless debugging. Check that it\'s on, then try again.</string>
-    <string name="full_notifications_needed">Mac Phone Bridge needs to show a notification to collect the pairing code. Allow notifications.</string>
+    <string name="full_notifications_needed">Pocket needs to show a notification to collect the pairing code. Allow notifications.</string>
     <string name="full_maker_xiaomi">On this phone, also turn on “USB debugging (Security settings)” in Developer options, or taps and typing from your Mac won\'t work.</string>
     <string name="full_maker_bbk">On this phone, also turn on “Disable permission monitoring” in Developer options, or taps and typing from your Mac won\'t work.</string>
     <string name="channel_full_mode">Full mode setup</string>
@@ -290,4 +290,6 @@
     <!-- R50: the in-app fields, used only when the pairing notification can't show. -->
     <string name="full_pairing_port">Pairing port</string>
     <string name="full_pair">Pair</string>
+    <!-- The Mac controls screen, its Home button and its Quick Settings tile. -->
+    <string name="controls_title">Mac controls</string>
 </resources>
