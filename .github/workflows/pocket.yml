@@ -30,10 +30,14 @@ jobs:
         env:
           KEYSTORE: ${{ secrets.POCKET_KEYSTORE }}
         run: |
-          if [ -z "$KEYSTORE" ]; then echo "::error::The POCKET_KEYSTORE secret is missing or empty"; exit 1; fi
-          printf '%s' "$KEYSTORE" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/pocket.p12"
           bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$bt/zipalign" -P 16 -f 4 android/app/build/outputs/apk/oss/release/app-oss-release-unsigned.apk aligned.apk
+          if [ -z "$KEYSTORE" ]; then
+            echo "::warning::No POCKET_KEYSTORE secret: publishing an unsigned APK, which Android will not install"
+            mv aligned.apk Pocket-unsigned.apk
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/pocket.p12"
           "$bt/apksigner" sign --ks "$RUNNER_TEMP/pocket.p12" --ks-key-alias pocket --ks-pass pass:pocket-build --out Pocket.apk aligned.apk
           "$bt/apksigner" verify --min-sdk-version 29 --print-certs Pocket.apk
           rm -f "$RUNNER_TEMP/pocket.p12"
@@ -41,5 +45,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "pocket-0.1.${{ github.run_number }}" Pocket.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "Pocket 0.1.${{ github.run_number }}" --notes "Test build of Pocket for Android. SHA-256: $(sha256sum Pocket.apk | cut -d' ' -f1)"
+          gh release create "pocket-0.1.${{ github.run_number }}" Pocket*.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Pocket 0.1.${{ github.run_number }}" --notes "Test build of Pocket for Android. SHA-256: $(sha256sum Pocket*.apk | cut -d' ' -f1)"
